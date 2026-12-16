@@ -12,12 +12,12 @@
     <!-- PANEL IZQUIERDO: EDITOR -->
     <aside class="editor-panel">
       <header class="editor-header">
-      <h1>Generador de Guías</h1>
-      <div class="header-actions">
-        <button id="btn-clear" type="button">Nueva</button>
-        <button id="btn-print" type="button">Imprimir / PDF</button>
-      </div>
-    </header>
+        <h1>Generador de Guías</h1>
+        <div class="header-actions">
+          <button id="btn-clear" type="button">Nueva</button>
+          <button id="btn-print" type="button">Imprimir / PDF</button>
+        </div>
+      </header>
 
       <form id="guide-form">
         <fieldset>
@@ -56,10 +56,28 @@
           <label for="objetivo">Objetivo de aprendizaje:</label>
           <textarea id="objetivo" rows="3" placeholder="Escribe el propósito de la sesión..."></textarea>
         </fieldset>
+
         <fieldset>
           <legend>Actividades de la guía</legend>
           <div id="activities-list"></div>
           <button type="button" id="btn-add-activity" class="btn-secondary">+ Agregar actividad</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Rúbrica de evaluación</legend>
+          <label style="display: flex; align-items: center; gap: 8px; margin-top: 4px; cursor: pointer;">
+            <input type="checkbox" id="incluir-rubrica" checked style="width: auto;">
+            Incluir tabla de evaluación al final
+          </label>
+          <label for="rubrica-criterios">Criterios (escribe uno por línea):</label>
+          <textarea id="rubrica-criterios" rows="4" placeholder="Ej. Identifica la idea principal del texto&#10;Usa conectores adecuados en su escrito&#10;Presenta el trabajo con orden y ortografía"></textarea>
+        </fieldset>
+
+        <fieldset>
+          <legend>Importar guía desde IA (JSON)</legend>
+          <label for="json-input">Pega aquí el JSON generado:</label>
+          <textarea id="json-input" rows="4" placeholder='{"titulo": "...", "actividades": [...]}'></textarea>
+          <button type="button" id="btn-import-json" class="btn-secondary" style="margin-top: 8px;">Cargar guía desde JSON</button>
         </fieldset>
       </form>
     </aside>

@@ -15,7 +15,47 @@ function renderResponseSpace(tipo, lineas) {
 
   return ''; // Si es "solo-texto", no dibuja espacio de respuesta
 }
+function renderRubric(incluir, criteriosTexto) {
+  if (!incluir) return '';
+  const criterios = criteriosTexto
+    .split('\n')
+    .map(c => c.trim())
+    .filter(Boolean);
 
+  if (criterios.length === 0) return '';
+
+  const rows = criterios
+    .map(criterio => `
+      <tr>
+        <td style="border: 1px solid #000; padding: 6px; font-size: 0.85rem;">${criterio}</td>
+        <td style="border: 1px solid #000; width: 65px;"></td>
+        <td style="border: 1px solid #000; width: 65px;"></td>
+        <td style="border: 1px solid #000; width: 65px;"></td>
+        <td style="border: 1px solid #000; width: 65px;"></td>
+      </tr>
+    `)
+    .join('');
+
+  return `
+    <section style="margin-top: 20px; page-break-inside: avoid;">
+      <h3 style="font-size: 1rem; border-bottom: 1px solid #000; padding-bottom: 4px; margin-bottom: 8px;">
+        Evaluación
+      </h3>
+      <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr style="background: #f3f4f6; font-size: 0.8rem;">
+            <th style="border: 1px solid #000; padding: 6px; text-align: left;">Criterio de evaluación</th>
+            <th style="border: 1px solid #000; padding: 4px;">Superior</th>
+            <th style="border: 1px solid #000; padding: 4px;">Alto</th>
+            <th style="border: 1px solid #000; padding: 4px;">Básico</th>
+            <th style="border: 1px solid #000; padding: 4px;">Bajo</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </section>
+  `;
+}
 export function renderGuide(data) {
   const activitiesHTML = data.actividades
     .map((act, index) => `
@@ -49,12 +89,13 @@ export function renderGuide(data) {
         ${data.objetivo || 'Escribe aquí el propósito de la sesión...'}
       </p>
     </section>
-
-    <section>
+<section>
       <h3 style="font-size: 1rem; border-bottom: 1px solid #000; padding-bottom: 4px; margin-bottom: 12px;">
         Actividades
       </h3>
       ${activitiesHTML}
     </section>
+
+    ${renderRubric(data.incluirRubrica, data.rubricaCriterios || '')}
   `;
 }

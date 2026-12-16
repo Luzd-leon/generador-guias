@@ -7,6 +7,8 @@ const btnPrint = document.getElementById('btn-print');
 const btnClear = document.getElementById('btn-clear');
 const activitiesList = document.getElementById('activities-list');
 const btnAddActivity = document.getElementById('btn-add-activity');
+const jsonInput = document.getElementById('json-input');
+const btnImportJson = document.getElementById('btn-import-json');
 
 let actividades = [
   { instruccion: '', tipo: 'lineas', lineas: 3 }
@@ -19,6 +21,8 @@ function getFormData() {
     grado: document.getElementById('grado').value,
     titulo: document.getElementById('titulo').value,
     objetivo: document.getElementById('objetivo').value,
+    incluirRubrica: document.getElementById('incluir-rubrica').checked,
+    rubricaCriterios: document.getElementById('rubrica-criterios').value,
     actividades
   };
 }
@@ -48,22 +52,28 @@ function renderActivityInputs() {
 function updatePreview() {
   const data = getFormData();
   preview.innerHTML = renderGuide(data);
-  saveGuide(data); // Guarda automáticamente cada cambio
+  saveGuide(data);
+}
+
+function applyDataToForm(data) {
+  if (data.institucion) document.getElementById('institucion').value = data.institucion;
+  if (data.asignatura) document.getElementById('asignatura').value = data.asignatura;
+  if (data.grado) document.getElementById('grado').value = data.grado;
+  document.getElementById('titulo').value = data.titulo || '';
+  document.getElementById('objetivo').value = data.objetivo || '';
+  document.getElementById('incluir-rubrica').checked = data.incluirRubrica ?? true;
+  document.getElementById('rubrica-criterios').value = Array.isArray(data.rubricaCriterios)
+    ? data.rubricaCriterios.join('\n')
+    : (data.rubricaCriterios || '');
+
+  if (Array.isArray(data.actividades) && data.actividades.length > 0) {
+    actividades = data.actividades;
+  }
 }
 
 function loadSavedData() {
   const saved = loadGuide();
-  if (!saved) return;
-
-  document.getElementById('institucion').value = saved.institucion || 'Colegio Atenas IED';
-  document.getElementById('asignatura').value = saved.asignatura || 'Lengua Castellana';
-  document.getElementById('grado').value = saved.grado || '1°';
-  document.getElementById('titulo').value = saved.titulo || '';
-  document.getElementById('objetivo').value = saved.objetivo || '';
-
-  if (Array.isArray(saved.actividades) && saved.actividades.length > 0) {
-    actividades = saved.actividades;
-  }
+  if (saved) applyDataToForm(saved);
 }
 
 activitiesList.addEventListener('input', (e) => {
@@ -92,11 +102,26 @@ btnAddActivity.addEventListener('click', () => {
   updatePreview();
 });
 
+btnImportJson.addEventListener('click', () => {
+  try {
+    const parsed = JSON.parse(jsonInput.value);
+    applyDataToForm(parsed);
+    renderActivityInputs();
+    updatePreview();
+    jsonInput.value = '';
+    alert('¡Guía cargada correctamente!');
+  } catch (error) {
+    alert('El formato JSON no es válido. Revisa que no falten llaves ni comillas.');
+  }
+});
+
 btnClear.addEventListener('click', () => {
   if (!confirm('¿Seguro que quieres borrar el borrador actual e iniciar una guía nueva?')) return;
   clearGuide();
   document.getElementById('titulo').value = '';
   document.getElementById('objetivo').value = '';
+  document.getElementById('rubrica-criterios').value = '';
+  document.getElementById('incluir-rubrica').checked = true;
   actividades = [{ instruccion: '', tipo: 'lineas', lineas: 3 }];
   renderActivityInputs();
   updatePreview();
@@ -105,7 +130,6 @@ btnClear.addEventListener('click', () => {
 form.addEventListener('input', updatePreview);
 btnPrint.addEventListener('click', () => window.print());
 
-// Inicializar: primero cargamos si hay borrador, luego dibujamos
 loadSavedData();
 renderActivityInputs();
 updatePreview();
