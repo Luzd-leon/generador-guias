@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Guías Imprimibles</title>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <div class="app-container">
+    <!-- PANEL IZQUIERDO: EDITOR -->
+    <aside class="editor-panel">
+      <header class="editor-header">
+      <h1>Generador de Guías</h1>
+      <div class="header-actions">
+        <button id="btn-clear" type="button">Nueva</button>
+        <button id="btn-print" type="button">Imprimir / PDF</button>
+      </div>
+    </header>
+
+      <form id="guide-form">
+        <fieldset>
+          <legend>Datos Institucionales</legend>
+
+          <label for="institucion">Institución:</label>
+          <input type="text" id="institucion" value="Colegio Atenas IED">
+
+          <label for="asignatura">Asignatura:</label>
+          <input type="text" id="asignatura" value="Lengua Castellana">
+
+          <label for="grado">Grado:</label>
+          <select id="grado">
+            <optgroup label="Básica Primaria">
+              <option value="1°">1°</option>
+              <option value="2°">2°</option>
+              <option value="3°">3°</option>
+              <option value="4°">4°</option>
+              <option value="5°">5°</option>
+            </optgroup>
+            <optgroup label="Básica Secundaria">
+              <option value="6°">6°</option>
+              <option value="7°">7°</option>
+              <option value="8°">8°</option>
+              <option value="9°">9°</option>
+            </optgroup>
+            <optgroup label="Educación Media">
+              <option value="10°">10°</option>
+              <option value="11°">11°</option>
+            </optgroup>
+          </select>
+
+          <label for="titulo">Título de la guía / Proyecto:</label>
+          <input type="text" id="titulo" placeholder="Ej. Voces en el Afiche">
+
+          <label for="objetivo">Objetivo de aprendizaje:</label>
+          <textarea id="objetivo" rows="3" placeholder="Escribe el propósito de la sesión..."></textarea>
+        </fieldset>
+        <fieldset>
+          <legend>Actividades de la guía</legend>
+          <div id="activities-list"></div>
+          <button type="button" id="btn-add-activity" class="btn-secondary">+ Agregar actividad</button>
+        </fieldset>
+      </form>
+    </aside>
+
+    <!-- PANEL DERECHO: VISTA PREVIA DE LA HOJA -->
+    <main class="preview-panel">
+      <article id="guide-preview" class="sheet">
+        <p class="placeholder">Aquí aparecerá la vista previa de tu guía.</p>
+      </article>
+    </main>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

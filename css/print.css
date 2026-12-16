@@ -1,0 +1,29 @@
+/* Tamaño Carta y márgenes físicos al imprimir */
+@page {
+  size: letter;
+  margin: 1.5cm;
+}
+
+/* Ocultamos el editor para que solo se imprima la guía */
+.editor-panel {
+  display: none !important;
+}
+
+/* Quitamos la cuadrícula, sombras y fondos grises */
+body,
+.app-container,
+.preview-panel {
+  display: block;
+  background: #ffffff;
+  padding: 0;
+  margin: 0;
+  height: auto;
+  overflow: visible;
+}
+
+.sheet {
+  width: 100%;
+  min-height: auto;
+  padding: 0;
+  box-shadow: none;
+}
