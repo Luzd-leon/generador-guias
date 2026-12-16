@@ -97,5 +97,8 @@ export function renderGuide(data) {
     </section>
 
     ${renderRubric(data.incluirRubrica, data.rubricaCriterios || '')}
+    <footer style="margin-top: 28px; padding-top: 8px; border-top: 1px solid #d1d5db; text-align: right; font-size: 0.75rem; color: #4b5563;">
+      creado por LuzD-León
+    </footer>
   `;
 }
